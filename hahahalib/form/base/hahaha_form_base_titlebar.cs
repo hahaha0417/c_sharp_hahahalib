@@ -286,32 +286,44 @@ namespace hahahalib.ui
 
         public void label_system_system_MouseDown(object sender, MouseEventArgs e)
         {
-            Panel panel_ = (Panel)((Label)sender).Parent;
-            panel_.BackColor = Color_Button_Down_;
+            Panel? panel_ = ((Label)sender).Parent as Panel;
+            if (panel_ != null)
+            {
+                panel_.BackColor = Color_Button_Down_;
+            }
         }
 
         public void label_system_system_MouseEnter(object sender, EventArgs e)
         {
-            Panel panel_ = (Panel)((Label)sender).Parent;
-            panel_.BackColor = Color_Button_Move_;
+            Panel? panel_ = ((Label)sender).Parent as Panel;
+            if (panel_ != null)
+            {
+                panel_.BackColor = Color_Button_Move_;
+            }
 
         }
 
         public void label_system_system_MouseLeave(object sender, EventArgs e)
         {
-            Panel panel_ = (Panel)((Label)sender).Parent;
-            panel_.BackColor = Color_Button_Base_;
+            Panel? panel_ = ((Label)sender).Parent as Panel;
+            if (panel_ != null)
+            {
+                panel_.BackColor = Color_Button_Base_;
+            }
         }
 
         public void label_system_system_MouseMove(object sender, MouseEventArgs e)
         {
-            Panel panel_ = (Panel)((Label)sender).Parent;
-            panel_.BackColor = Color_Button_Move_;
+            Panel? panel_ = ((Label)sender).Parent as Panel;
+            if (panel_ != null)
+            {
+                panel_.BackColor = Color_Button_Move_;
+            }
         }
 
         public void label_system_system_MouseUp(object sender, MouseEventArgs e)
         {
-            Panel panel_ = (Panel)((Label)sender).Parent;
+            Panel? panel_ = ((Label)sender).Parent as Panel;
             if (panel_ != null)
             {
                 panel_.BackColor = Color_Button_Move_;

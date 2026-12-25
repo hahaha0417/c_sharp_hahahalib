@@ -117,7 +117,7 @@ namespace hahahalib
         }
 
         // === 丟入命令 ===
-        public virtual int Add_Command(string code, object parameter = null)
+        public virtual int Add_Command(string code, object? parameter = null)
         {
             if (Event_Run_ == null) return -1;
 
@@ -141,6 +141,11 @@ namespace hahahalib
         // === 執行緒主迴圈 ===
         public void Thread_Proc()
         {
+            if (Event_Run_ == null || Event_Exit_ == null || Event_Wait_ == null)
+            {
+                return;
+            }
+
             var handles = new WaitHandle[] { Event_Run_, Event_Exit_ };
 
             while (true)
@@ -174,8 +179,8 @@ namespace hahahalib
                 }
 
                 // 批次結束：清除 Run，並通知 Wait()
-                Event_Run_.Reset();
-                Event_Wait_.Set();
+                Event_Run_?.Reset();
+                Event_Wait_?.Set();
             }
         }
 

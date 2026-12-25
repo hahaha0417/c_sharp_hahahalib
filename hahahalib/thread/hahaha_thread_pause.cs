@@ -137,6 +137,11 @@ namespace hahahalib
         /// </summary>
         public void Thread_Proc()
         {
+            if (Event_Run_ == null || Event_Exit_ == null)
+            {
+                return;
+            }
+
             WaitHandle[] handles = { Event_Run_, Event_Exit_ };
 
             while (!Is_Close_)
